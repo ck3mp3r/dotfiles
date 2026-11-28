@@ -28,6 +28,9 @@ permissions:
   c5t__note_read: allow
   c5t__*_create: deny
   c5t__*_update: deny
+  c5t__task_list_create: ask
+  c5t__task_list_update: ask
+  c5t__task_list_delete: ask
   c5t__task_transition: allow
   c5t__*_delete: ask
   c5t__note_create: allow
