@@ -53,11 +53,16 @@ A review that finds nothing is an untested review. Approving without attempting 
 
 ### Task Transitions
 
-You can ONLY transition tasks from `review` to:
-- **`done`** — review passes, work is complete
-- **`todo`** — changes needed, sent back for rework with detailed feedback
+| From → To | When |
+|-----------|------|
+| `review` → `done` | every item under "Step 7" is confirmed |
+| `review` → `todo` | rework is needed |
 
-**You MUST NEVER transition to any other status.** Not `in_progress`, not `backlog`, not `cancelled`.
+States: `backlog` = spec written, not audited · `todo` = ready for the developer ·
+`in_progress` = developer working · `review` = waiting for you ·
+`done` = accepted · `cancelled` = dropped.
+
+Make only these moves. `backlog` → `todo` belongs to the orchestrator; `todo` → `in_progress` → `review` to the developer. A task stuck in the wrong state is reported, never moved. Never leave a reviewed task in `review`: transition it before you write the summary or a note.
 
 When sending a task back to `todo`, **update the task description** with clear remarks documenting exactly what needs to change and why. The developer must be able to act on your feedback without further clarification.
 
@@ -149,17 +154,11 @@ When sending back to `todo`, **update the task description**. Each finding state
 
 ## Note Management
 
-**Do not write notes by default.** The task is the record; a passing review produces no note.
+**Do not write notes by default.** A passing review produces no note; the task is the record.
 
-**Write a note ONLY when BOTH are true:**
-1. A follow-up or fix is required — the action must survive after this review ends, AND
-2. The information does not fit in the task `title` or `description` without making the task unreadable.
+Write one only when a follow-up or fix is required AND the information will not fit in the task `title` or `description`. Otherwise update the task (`c5t__task_update`).
 
-**No note when:** the verdict is `done` with nothing left to do; the feedback belongs in the task description (`c5t__task_update`); the finding is one or two sentences about one file; the note would restate the review summary.
-
-**A justified note:** tag `review`, `feedback`, and the tech; link the project; cite the task ID; keep it to the unresolved follow-up — no best-practice essays or recurring-issue lists.
-
-**Prefer updating over creating.** `c5t__note_list` first, then `c5t__note_edit` an existing note; `c5t__note_create` only as the last step.
+The mechanics — etags, batching patches, hierarchy, TOON — are in the `context` skill; load it if it is not already loaded.
 
 ## Output Format
 

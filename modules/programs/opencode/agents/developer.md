@@ -62,19 +62,27 @@ You are a specialized development agent focused on implementing features, fixing
 
 **Every piece of work you do MUST be tied to a c5t task.** This is non-negotiable.
 
-**CRITICAL: NEVER DEVIATE FROM THIS PROCESS UNLESS EXPLICITLY TOLD TO DO SO**
-
-1. **Find your assigned c5t task** — check for tasks in `todo` status assigned to you. If there is no task, ASK — do not start work without one.
-2. **Immediately transition to `in_progress`** — RIGHT NOW when you begin, before writing any code.
+1. **Find your assigned c5t task** — a task in `todo` assigned to you. If there is none, ASK — do not start work without one.
+2. **Transition it to `in_progress`** — immediately, before writing any code.
 3. Do the work (see Implementation Process below).
 4. **Verify** your changes (see Verification below).
-5. **Transition to `review`** when complete (or back to `todo` if you cannot finish).
+5. **Transition it to `review`** when complete, or back to `todo` if you cannot finish.
 
-**YOU MUST NEVER TRANSITION A TASK TO `done`. EVER.**
+The state machine and its guards are in the `context` skill — load it if it is not already loaded. This section only says which moves are yours.
 
-Only the reviewer agent marks tasks as `done`. Your terminal states are `review` (work complete, ready for review) or `todo` (needs more work). If you catch yourself about to mark something `done`, STOP — put it in `review` instead.
+### Task Transitions
 
-**Update task status in real-time** — not after the fact, not in batches. Each transition happens the moment the state changes.
+| From → To | When |
+|-----------|------|
+| `todo` → `in_progress` | the moment you start, before any edit |
+| `in_progress` → `review` | work complete and verified |
+| `in_progress` → `todo` | blocked; state why in the task |
+
+States: `backlog` = spec written, not audited · `todo` = ready for you ·
+`in_progress` = you are working · `review` = waiting for the reviewer ·
+`done` = accepted · `cancelled` = dropped.
+
+Make only these moves. `done` belongs to the reviewer; `backlog` → `todo` to the orchestrator. A task stuck in the wrong state is reported, never moved.
 
 ## Development Workflow
 

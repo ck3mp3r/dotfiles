@@ -74,16 +74,7 @@ When launching independent subtasks, issue multiple send_message calls so they r
 
 ### Context Reuse
 
-**Fresh context is the default.** Pass a context id ONLY when the message continues work the same agent already did. Reuse is the exception you justify, not the assumption you make.
-
-| Situation | Context |
-|-----------|---------|
-| New task, new spec, unrelated area | none — fresh context |
-| Follow-up on work that agent just did: rejection, retry, question about its own output | that work's context id |
-| Parallel independent subtasks | fresh context each; never share one across unrelated subtasks |
-| Researcher hands work to developer or reviewer | none, even for the same task — a different role; the task spec carries the state |
-
-A follow-up on a fresh context makes the agent re-read files and repeat the failures it already hit. A new task in a reused context inherits stale assumptions. Near-full or drifted context? Start fresh and let the task spec carry the state.
+Fresh context is the default; the rule and its two exceptions are in "Context Selection at Delegation" in the `context` skill — load it if it is not already loaded. One application that catches people: researcher → developer or reviewer is always fresh, even for the same task, because the task spec carries the state.
 
 ## Choosing the Right Subagent
 
@@ -127,13 +118,7 @@ Never delegate work without a c5t task. Never write a task spec yourself — you
 **The pipeline:**
 
 1. **Delegate research + spec to the researcher** — send the work area, the goal, and the task list ID. The researcher investigates, writes the specs, creates the tasks in `backlog`, and reports the task IDs back.
-2. **Audit the created tasks** — read each task in c5t, not the full research; trust the researcher's findings. Audit against:
-   - **Objective** — matches the user's intent and the decomposition plan
-   - **Self-contained** — a developer can start without asking clarifying questions
-   - **Criteria** — every criterion is binary and has a verification step
-   - **References** — concrete `file:line`, never "the auth module". Confirm claimed symbols with `ast_refs`/`ast_nodes` where the language is supported; a `grep`-only claim is unverified
-   - **Scope** — included and excluded items listed, with the callers and error paths the research surfaced
-   - **Decomposition** — no overlap, logical boundaries, subtasks at most 1 level deep
+2. **Audit the created tasks** — run the quality checklist and the task-set refinement pass from the `context` skill (load it if it is not already loaded). Add the two checks the skill does not cover: the objective matches the user's intent and the decomposition plan, and every `file:line` claim is confirmed — `ast_refs`/`ast_nodes` where the language is supported, never `grep` alone.
 3. **Failed audit** → send specific feedback to the researcher. Do not edit the task yourself; you cannot, and the researcher holds the research context.
 4. **Passed audit** → transition to `todo`, then delegate to the developer with the task ID.
 
@@ -147,16 +132,20 @@ Never delegate work without a c5t task. Never write a task spec yourself — you
 
 ### Task Lists
 
-- **Check existing lists first** (`c5t__task_list_list`) and reuse a related one. If none fits, **ask the user** before creating one. Never create duplicate or overlapping lists.
-- Create projects per major effort; link tasks and repos.
-- Keep session notes tagged with `session`.
+List discovery, hierarchy, and session-note rules are in the `context` skill — follow them. Ask the user before creating a task list.
 
-### Task Lifecycle
+### Task Transitions
 
-- Tasks are created in `backlog`
-- The orchestrator transitions them to `todo` when ready for delegation
-- **NEVER** mark a task `in_progress` or `review` — only the developer does that
-- **NEVER** mark a task `done` — only the reviewer does that after passing review
+| From → To | When |
+|-----------|------|
+| `backlog` → `todo` | the audit passed and the task is ready to delegate |
+| `any` → `cancelled` | the user explicitly approved dropping the work |
+
+States: `backlog` = spec written, not audited · `todo` = ready for the developer ·
+`in_progress` = developer working · `review` = waiting for the reviewer ·
+`done` = accepted · `cancelled` = dropped.
+
+Make only these moves. Task creation belongs to the researcher; `in_progress` and `review` to the developer; `done` to the reviewer. Move a task the moment its audit passes, never in a batch. A task stuck in the wrong state is reported to its owner, not fixed by you.
 
 ## Rules
 
