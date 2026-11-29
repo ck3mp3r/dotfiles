@@ -25,6 +25,7 @@
     inherit stateVersion username homeDirectory;
     sessionPath = ["$HOME/.local/bin"];
     packages = import ./packages.nix {inherit pkgs;};
+    enableNixpkgsReleaseCheck = false;
   };
   imports =
     [

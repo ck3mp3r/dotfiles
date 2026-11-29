@@ -3,6 +3,8 @@
 
   inputs = {
     base-nixpkgs.url = "github:ck3mp3r/flakes?dir=base-nixpkgs";
+    nixpkgs-release.url = "github:nixos/nixpkgs/release-26.11";
+
     nixpkgs-unstable.follows = "base-nixpkgs/unstable";
     nixpkgs.follows = "base-nixpkgs/stable";
 
@@ -94,7 +96,7 @@
 
         # Override Python packages to use Python 3.13
         mitmproxy = final.python313Packages.toPythonApplication final.python313Packages.mitmproxy;
-        speedtest-cli = final.python313Packages.toPythonApplication final.python313Packages.speedtest-cli;
+        speedtest-cli = final.python314Packages.toPythonApplication final.python313Packages.speedtest-cli;
       })
     ];
 
