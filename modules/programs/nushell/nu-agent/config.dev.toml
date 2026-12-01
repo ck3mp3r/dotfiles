@@ -249,5 +249,5 @@ keep_recent_tokens = 20000
 # ─── Plugins ─────────────────────────────────────────────
 # Each subdirectory of `path` holding a `mod.nu` is one plugin.
 # Relative `path` resolves against this file's directory.
-[plugins]
-path = "plugins"
+# [plugins]
+# path = "plugins"
