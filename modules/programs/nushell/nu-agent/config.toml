@@ -246,10 +246,8 @@ GITHUB_TOKEN = "cmd:gh auth token"
 # (rig default: 20000).
 keep_recent_tokens = 20000
 
-# ─── Hooks ────────────────────────────────────────────────
-# Relative `script` resolves against this file's directory.
-[[hooks]]
-name = "lifecycle"
-events = ["agent_started", "turn_started", "turn_completed", "agent_shutdown", "permission_requested", "permission_decision_timed_out", "permission_decision_submitted", "permission_request_cancelled", "agent_switched"]
-script = "hooks/lifecycle.nu"
-timeout_ms = 5000
+# ─── Plugins ─────────────────────────────────────────────
+# Each subdirectory of `path` holding a `mod.nu` is one plugin.
+# Relative `path` resolves against this file's directory.
+[plugins]
+path = "plugins"

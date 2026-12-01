@@ -11,7 +11,7 @@ in {
   home.file.".config/nu-agent/agents/orchestrator.md".source = ./agents/orchestrator.md;
   home.file.".config/nu-agent/agents/reviewer.md".source = ./agents/reviewer.md;
 
-  home.file.".config/nu-agent/hooks/lifecycle.nu".source = ./hooks/lifecycle.nu;
+  home.file.".config/nu-agent/plugins/terminal-report/mod.nu".source = ./plugins/terminal-report/mod.nu;
 
   # dev agent
   home.file.".config/nu-agent-dev/config.toml".text =
@@ -22,7 +22,7 @@ in {
   home.file.".config/nu-agent-dev/agents/orchestrator.md".source = ./agents/orchestrator.md;
   home.file.".config/nu-agent-dev/agents/reviewer.md".source = ./agents/reviewer.md;
 
-  home.file.".config/nu-agent-dev/hooks/lifecycle.nu".source = ./hooks/lifecycle.nu;
+  home.file.".config/nu-agent-dev/plugins/terminal-report/mod.nu".source = ./plugins/terminal-report/mod.nu;
   home.file.".config/nu-agent-dev/plugins/greeter/mod.nu".source = ./plugins/greeter/mod.nu;
   home.file.".config/nu-agent-dev/plugins/prompt-augment/mod.nu".source = ./plugins/prompt-augment/mod.nu;
   home.file.".config/nu-agent-dev/plugins/lifecycle/mod.nu".source = ./plugins/lifecycle/mod.nu;
