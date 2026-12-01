@@ -7,8 +7,9 @@ nix-darwin + home-manager configuration for this workstation. The repo lives at
 
 - **c5t tasks are not required.** Do not create projects, task lists, or tasks for
   work in this repo. Make the change directly.
-- **No branching ceremony.** Work on the current branch. Do not create a feature
-  branch per change, and do not pull before every edit. Ask before you commit.
+- **No branching ceremony.** This is a personal config repo: commit directly to
+  `main`, never to a feature branch, and do not pull before every edit. Ask
+  before you commit.
 
 These two exemptions apply to this repository only. They do not relax anything else.
 
