@@ -11,6 +11,8 @@ def plugin_manifest [] {
             "on_permission_decision_timed_out"
             "on_permission_decision_submitted"
             "on_permission_request_cancelled"
+            "on_permission_auto_resolved"
+            "on_permission_decision_ignored"
             "on_agent_switched"
         ]
         tools: []
@@ -130,6 +132,16 @@ def on_permission_decision_submitted [context] {
 def on_permission_request_cancelled [context] {
     herdr_report idle null $context.agent?
     rex_report idle null $context.agent?
+}
+
+def on_permission_auto_resolved [context] {
+    herdr_report working null $context.agent?
+    rex_report working $"Auto-resolved ($context.payload?.action? | default unknown)" $context.agent?
+}
+
+def on_permission_decision_ignored [context] {
+    # A stale or duplicate decision never changes the gate state; the helpers'
+    # marker guards make the no-op safe.
 }
 
 def on_agent_switched [context] {
