@@ -26,7 +26,7 @@
 
   brewfile = pkgs.writeText "Brewfile" (
     lib.concatStringsSep "\n" (
-      (map (t: ''tap "${t}"'') taps)
+      (map (t: ''tap "${t}", trusted: true'') taps)
       ++ (map (c: ''cask "${c}"'') casks)
       ++ (map (b: ''brew "${b}"'') brews)
     )
@@ -37,7 +37,7 @@ in {
       target="$HOME/.cache/homebrew/Brewfile"
       mkdir -p "$(dirname "$target")"
       cp -f ${brewfile} "$target"
-      HOMEBREW_NO_REQUIRE_TAP_TRUST=1 $DRY_RUN_CMD /opt/homebrew/bin/brew bundle --file="$target"
+      $DRY_RUN_CMD /opt/homebrew/bin/brew bundle --file="$target"
     fi
   '';
 }
