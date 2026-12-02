@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "name": "permissive",
+    "version": "1.0.0",
+    "description": "Wide-open profile for smoke-testing nono on this machine"
+  },
+  "workdir": {
+    "access": "readwrite"
+  },
+  "filesystem": {
+    "allow": ["$HOME", "$TMPDIR", "/tmp", "/private/tmp"],
+    "read": ["/nix/store"],
+    "deny": []
+  },
+  "network": {
+    "block": false
+  },
+  "allow_parent_of_protected": true
+}

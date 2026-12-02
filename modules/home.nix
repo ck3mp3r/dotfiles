@@ -51,6 +51,7 @@
       ./programs/idea
       ./programs/k9s
       ./programs/laio
+      ./programs/nono
       ./programs/opencode
       (import ./programs/rex {inherit homeDirectory hostConfig pkgs;})
       ./programs/starship.nix
