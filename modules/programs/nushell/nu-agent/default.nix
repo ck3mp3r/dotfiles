@@ -28,4 +28,5 @@ in {
   home.file.".config/nu-agent-dev/plugins/lifecycle/mod.nu".source = ./plugins/lifecycle/mod.nu;
   home.file.".config/nu-agent-dev/plugins/shell-out/mod.nu".source = ./plugins/shell-out/mod.nu;
   home.file.".config/nu-agent-dev/plugins/config-reader/mod.nu".source = ./plugins/config-reader/mod.nu;
+  home.file.".config/nu-agent-dev/plugins/weather/mod.nu".source = ./plugins/weather/mod.nu;
 }

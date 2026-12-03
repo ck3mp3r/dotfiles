@@ -2,7 +2,7 @@ def plugin_manifest [] {
     {
         name: "greeter"
         version: "0.1.0"
-        capabilities: ["tool" "on_agent_stopped"]
+        capabilities: ["on_agent_stopped"]
         tools: [
             {
                 name: "greet"
