@@ -31,11 +31,14 @@
     ];
 
   # Prepends the managed entries once and drops any copy inherited from a parent
-  # shell, so nested nushells cannot stack duplicate blocks.
+  # shell, so nested nushells cannot stack duplicate blocks. Rex passes
+  # REX_BIN_DIR to the shells it spawns, so those shims come before the managed
+  # entries.
   pathInit = ''
-    let nu_managed_path = [
+    let nu_rex_path = (if ($env.REX_BIN_DIR? | default "" | is-empty) { [] } else { [$env.REX_BIN_DIR] })
+    let nu_managed_path = ($nu_rex_path | append [
       ${lib.concatMapStringsSep "\n      " toNuPath managedPath}
-    ] | uniq
+    ] | uniq)
     $env.PATH = ($nu_managed_path | append ($env.PATH | where {|p| $p not-in $nu_managed_path }))
   '';
 in {
