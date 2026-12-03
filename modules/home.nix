@@ -24,6 +24,18 @@
   home = {
     inherit stateVersion username homeDirectory;
     sessionPath = ["$HOME/.local/bin"];
+    # The Context bundle ships `c5t` beside the GUI binaries: expose only the CLI,
+    # never Contents/MacOS. The link resolves at runtime, so an app update needs
+    # no rebuild. The trailing `/c5t` matters: `source` must name the file, not
+    # the shim's output directory.
+    file.".local/bin/c5t".source =
+      builtins.toString (
+        pkgs.runCommandLocal "c5t" {} ''
+          mkdir -p $out
+          ln -s /Applications/Context.app/Contents/MacOS/c5t $out/c5t
+        ''
+      )
+      + "/c5t";
     packages = import ./packages.nix {inherit pkgs;};
     enableNixpkgsReleaseCheck = false;
   };
