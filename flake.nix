@@ -43,6 +43,11 @@
       inputs.nixpkgs.follows = "base-nixpkgs/unstable";
     };
 
+    nu-agent = {
+      url = "github:ck3mp3r/nu-agent";
+      inputs.nixpkgs.follows = "base-nixpkgs/unstable";
+    };
+
     apple-container = {
       url = "https://github.com/apple/container/releases/download/1.0.0/container-1.0.0-installer-signed.pkg";
       flake = false;
@@ -61,6 +66,7 @@
     laio,
     nix-darwin,
     nixpkgs-unstable,
+    nu-agent,
     nu-mcp,
     nu-mods,
     omlx,
@@ -91,6 +97,7 @@
         laio = laio.packages.${system}.default;
         nu-mcp-tools = nu-mcp.packages.${system}.mcp-tools;
         nu-mcp = nu-mcp.packages.${system}.default;
+        nu-agent-src = nu-agent;
         omlx-src = omlx;
         topiary = topiary-nu.packages.${system}.default;
 
