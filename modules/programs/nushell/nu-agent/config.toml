@@ -91,6 +91,10 @@ additional_params = { thinking_budget = 0 }
 limit = { context = 250000 }
 additional_params = { thinking_budget = 0 }
 
+[providers.omlx-mini.models."mlx-community/Qwen4-35B-A3B-oQ4e-mtp"]
+limit = { context = 250000 }
+additional_params = { thinking_budget = 0 }
+
 [providers.omlx-mini.models."mlx-community/Inkling-2-Mini-4bit"]
 limit = { context = 250000 }
 
