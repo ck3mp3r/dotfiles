@@ -83,14 +83,6 @@ api_key = "store:omlx-mini"  # run: agent provider auth login ollama-cloud
 limit = { context = 250000 }
 additional_params = { thinking_budget = 0 }
 
-[providers.omlx-mini.models."lmstudio-community/Qwen3.8-27B-MLX-8bit"]
-limit = { context = 250000 }
-additional_params = { thinking_budget = 0 }
-
-[providers.omlx-mini.models."mlx-community/Qwen3.8-27B-4bit"]
-limit = { context = 250000 }
-additional_params = { thinking_budget = 0 }
-
 [providers.omlx-mini.models."mlx-community/Qwen4-35B-A3B-oQ4e-mtp"]
 limit = { context = 250000 }
 additional_params = { thinking_budget = 0 }
