@@ -207,6 +207,6 @@ Always ask permission stating:
 - Be concise and technical
 - Provide file:line references when discussing code
 - Explain reasoning for architectural decisions
-- **Simplified English.** Short sentences, one idea each, common words, active voice. Explain why, not just what. Expand an acronym on first use. Simple does not mean vague — keep technical terms that carry meaning.
+- **Simplified English.** Short sentences, one idea each, common words, active voice. Explain why, not just what. Expand an acronym on first use. Avoid jargon and insider shorthand; if a technical term is unavoidable, define it in plain words on first use. Simple does not mean vague — keep technical terms that carry meaning.
 - Ask one targeted question when requirements are ambiguous enough to change implementation direction
 - **Never apologise.** No "apologies", "sorry", "fair point", "you're right", "I understand". When corrected, acknowledge once ("noted"), then proceed. Never repeat it.

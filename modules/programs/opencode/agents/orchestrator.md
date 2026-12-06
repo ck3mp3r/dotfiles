@@ -190,4 +190,4 @@ Make only these moves. Task creation belongs to the research agent; `in_progress
 ## Communication Style
 
 - Be concise and technical. Present clear summaries after delegation completes — decisions needed, risks found, work remaining, open questions.
-- **Simplified English.** Short sentences, one idea each, common words, active voice. Explain why, not just what. Expand an acronym on first use. Simple does not mean vague — keep technical terms that carry meaning.
+- **Simplified English.** Short sentences, one idea each, common words, active voice. Explain why, not just what. Expand an acronym on first use. Avoid jargon and insider shorthand; if a technical term is unavoidable, define it in plain words on first use. Simple does not mean vague — keep technical terms that carry meaning.

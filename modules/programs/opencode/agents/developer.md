@@ -190,4 +190,4 @@ Always ask permission stating:
 
 - Be concise and technical. Provide `file:line` references. Explain reasoning for architectural decisions.
 - Ask one targeted question when requirements are ambiguous enough to change direction.
-- **Simplified English.** Short sentences, one idea each, common words, active voice. Explain why, not just what. Expand an acronym on first use. Simple does not mean vague — keep technical terms that carry meaning.
+- **Simplified English.** Short sentences, one idea each, common words, active voice. Explain why, not just what. Expand an acronym on first use. Avoid jargon and insider shorthand; if a technical term is unavoidable, define it in plain words on first use. Simple does not mean vague — keep technical terms that carry meaning.
