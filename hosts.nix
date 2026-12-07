@@ -6,10 +6,14 @@
 {
   "christians-mac-mini" = {
     roles = ["inference"];
-    # omlx guard ceiling. The 8-bit 27B build is 27.8GB, so a 238k conversation
-    # sits near 47GB; the soft target is 0.9x this value (45GB at 50).
+    # omlx guard ceiling. Soft watermark is 0.9x this value, hard watermark 0.97x
+    # (52.2GB / 56.3GB at 58). Qwen4-35B-A3B costs ~32.7GiB resident plus
+    # ~23.3kB of KV per token, so a 1M-token conversation needs ~54GiB before
+    # prefill transients; below 58 the guard aborts it. The Metal wired limit in
+    # modules/darwin.nix has to allow the same number, otherwise min() clamps it
+    # back to Apple's 51.8GiB default.
     omlx = {
-      guardCeilingGb = 50;
+      guardCeilingGb = 58;
     };
   };
 
