@@ -53,10 +53,6 @@
       flake = false;
     };
 
-    omlx = {
-      url = "https://github.com/jundot/omlx/releases/download/v0.7.3rc1/oMLX-0.7.3rc1-macos26-27.dmg";
-      flake = false;
-    };
   };
 
   outputs = {
@@ -69,7 +65,6 @@
     nu-agent,
     nu-mcp,
     nu-mods,
-    omlx,
     self,
     sops-nix,
     topiary-nu,
@@ -98,7 +93,6 @@
         nu-mcp-tools = nu-mcp.packages.${system}.mcp-tools;
         nu-mcp = nu-mcp.packages.${system}.default;
         nu-agent-src = nu-agent;
-        omlx-src = omlx;
         topiary = topiary-nu.packages.${system}.default;
 
         # Override Python packages to use Python 3.13

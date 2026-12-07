@@ -1211,18 +1211,6 @@
         "type": "github"
       }
     },
-    "omlx": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-zdtxfW3qPqhMzVcxS+b+Q+jzLzBzJhDOnas0mGwUHuY=",
-        "type": "file",
-        "url": "https://github.com/jundot/omlx/releases/download/v0.7.3rc1/oMLX-0.7.3rc1-macos26-27.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://github.com/jundot/omlx/releases/download/v0.7.3rc1/oMLX-0.7.3rc1-macos26-27.dmg"
-      }
-    },
     "root": {
       "inputs": {
         "apple-container": "apple-container",
@@ -1242,7 +1230,6 @@
         "nu-agent": "nu-agent",
         "nu-mcp": "nu-mcp",
         "nu-mods": "nu-mods_2",
-        "omlx": "omlx",
         "sops-nix": "sops-nix",
         "topiary-nu": "topiary-nu_4"
       }
