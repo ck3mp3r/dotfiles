@@ -1124,11 +1124,11 @@
         "rustnix": "rustnix_2"
       },
       "locked": {
-        "lastModified": 1796682144,
-        "narHash": "sha256-7zNYzkuMDOBrQgSXFVU19rempRt5c2sRKPMTAhVfpdc=",
+        "lastModified": 1796844849,
+        "narHash": "sha256-dOOpiEAL5JwzQ901vxwnSXL+v7ayN2MlEviCGOIhbzs=",
         "owner": "ck3mp3r",
         "repo": "nu-agent",
-        "rev": "c3b768cf4fa6d122ee2325795dac1cd18311c287",
+        "rev": "ee6b94e4aacad4444601ecba2f33d8d6de952fba",
         "type": "github"
       },
       "original": {
