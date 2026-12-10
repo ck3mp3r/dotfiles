@@ -5,7 +5,7 @@ model: medium
 temperature: 0.2
 permissions:
   "*": ask
-  ast_*: allow
+  ast: allow
   read: allow
   edit: deny
   http: allow
