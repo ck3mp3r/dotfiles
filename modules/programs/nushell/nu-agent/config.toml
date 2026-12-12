@@ -6,13 +6,13 @@
 # Edit this to set your default model:
 [models.default]
 # model = "ollama-cloud/glm-5.3-flash"
-model = "ollama-cloud/deepseek-v4.1-flash"
+model = "ollama-cloud/deepseek-v4.1-flash#high"
 
 [models.medium]
-model = "ollama-cloud/glm-5.3-flash"
+model = "ollama-cloud/glm-5.3-flash#high"
 
 [models.heavy]
-model = "ollama-cloud/deepseek-v4-pro"
+model = "ollama-cloud/deepseek-v4-pro#low"
 
 [models.light]
 model = "ollama-cloud/gemma4:31b"
@@ -44,9 +44,6 @@ provider = "openai"
 base_url = "https://ollama.com/v1"
 api_key = "store:ollama-cloud"  # run: agent provider auth login ollama-cloud
 
-[providers.ollama-cloud.models."deepseek-v4.1-flash".additional_params]
-think = false
-
 [providers.ollama-cloud.models."deepseek-v4.1-flash".limit]
 output = 65536
 
@@ -57,7 +54,7 @@ base_url = "https://opencode.ai/zen/v1"
 api_key = "store:opencode"  # run: agent provider auth login opencode-go
 
 # GitHub Copilot (OAuth — no api_key needed)
-# [providers.github-copilot]
+[providers.github-copilot]
 # # run: agent provider auth login github-copilot
 
 # Local Ollama (no auth)
