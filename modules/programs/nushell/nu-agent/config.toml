@@ -155,7 +155,7 @@ skill = "allow"
 transport = "sse"
 url = "https://mcp.context7.com/mcp/oauth"
 auth = { type = "oauth" }
-enabled = false
+enabled = true
 
 [mcp.c5t]
 transport = "sse"
