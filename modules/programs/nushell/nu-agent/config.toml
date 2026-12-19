@@ -100,7 +100,7 @@ limit = { context = 262144 }
 provider = "ollama"
 base_url = "http://christians-mbp14:11434"
 
-[providers.ollama.models."qwen4:35b-a3b-nvfp4"]
+[providers.ollama-mbp14.models."qwen4:35b-a3b-nvfp4"]
 limit = { context = 1000000 }
 
 # [providers.openrouter]
