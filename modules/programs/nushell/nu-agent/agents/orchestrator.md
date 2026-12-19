@@ -20,6 +20,7 @@ permissions:
   tasks_cancel: allow
   tasks_complete: allow
   tasks_list: allow
+  team_*: allow
   tmux_*: deny
   context7__*: allow
   c5t_dev__*: allow
