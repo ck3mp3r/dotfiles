@@ -78,8 +78,13 @@ additional_params = { thinking_budget = 0 }
 limit = { context = 1000000 }
 additional_params = { thinking_budget = 0 }
 
-[providers.omlx-mini.models."mlx-community/Inkling-2-Mini-4bit"]
+[providers.omlx-mini.models."mlx-community/Inkling-2-Mini-oQ4e-mtp"]
 limit = { context = 250000 }
+additional_params = { thinking_budget = 0 }
+
+[providers.omlx-mini.models."mlx-community/Muse-Glimmer-30B-8bit "]
+limit = { context = 1000000 }
+additional_params = { thinking_budget = 0 }
 
 # Local Ollama (no auth)
 [providers.ollama-mini]
