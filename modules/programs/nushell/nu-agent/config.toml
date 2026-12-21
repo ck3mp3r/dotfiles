@@ -82,7 +82,7 @@ additional_params = { thinking_budget = 0 }
 limit = { context = 250000 }
 additional_params = { thinking_budget = 0 }
 
-[providers.omlx-mini.models."mlx-community/Muse-Glimmer-30B-8bit "]
+[providers.omlx-mini.models."mlx-community/Muse-Glimmer-30B-8bit"]
 limit = { context = 1000000 }
 additional_params = { thinking_budget = 0 }
 
