@@ -4,7 +4,6 @@
   ...
 }: let
   taps = [
-    "charmbracelet/tap"
     "protonpass/tap"
   ];
 
@@ -20,7 +19,6 @@
   ];
 
   brews = [
-    "charmbracelet/tap/crush"
     "protonpass/tap/pass-cli"
   ];
 
