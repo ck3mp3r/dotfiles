@@ -53,11 +53,17 @@
       flake = false;
     };
 
+    herdr-bin = {
+      url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aarch64";
+      flake = false;
+    };
+
   };
 
   outputs = {
     apple-container,
     base-nixpkgs,
+    herdr-bin,
     home-manager,
     laio,
     nix-darwin,
@@ -98,6 +104,29 @@
         # Override Python packages to use Python 3.13
         mitmproxy = final.python313Packages.toPythonApplication final.python313Packages.mitmproxy;
         speedtest-cli = final.python314Packages.toPythonApplication final.python313Packages.speedtest-cli;
+
+        # The nixpkgs herdr builds libghostty-vt with zig 0.16, whose generated
+        # stage1 C no longer compiles with clang 23 on Darwin. Use the upstream
+        # macOS arm64 binary instead.
+        herdr =
+          if final.stdenv.hostPlatform.isDarwin && final.stdenv.hostPlatform.isAarch64
+          then
+            final.stdenv.mkDerivation {
+              pname = "herdr";
+              version = "0.9.5";
+              dontUnpack = true;
+              nativeBuildInputs = [final.makeBinaryWrapper final.installShellFiles];
+              installPhase = ''
+                install -Dm555 ${herdr-bin} $out/bin/herdr
+                installShellCompletion --cmd herdr \
+                  --bash <("$out/bin/herdr" completion bash) \
+                  --fish <("$out/bin/herdr" completion fish) \
+                  --zsh <("$out/bin/herdr" completion zsh)
+                wrapProgram $out/bin/herdr --suffix PATH : ${final.lib.makeBinPath [final.python3Minimal]}
+              '';
+              meta.mainProgram = "herdr";
+            }
+          else prev.herdr;
       })
     ];
 

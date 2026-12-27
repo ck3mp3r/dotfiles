@@ -790,6 +790,18 @@
         "type": "github"
       }
     },
+    "herdr-bin": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-g6PNvioXyv/FRtYXzXg9PXPyiHeb95M1Guo+PZ5xpf8=",
+        "type": "file",
+        "url": "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aarch64"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aarch64"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -1245,6 +1257,7 @@
       "inputs": {
         "apple-container": "apple-container",
         "base-nixpkgs": "base-nixpkgs",
+        "herdr-bin": "herdr-bin",
         "home-manager": "home-manager",
         "laio": "laio",
         "nix-darwin": "nix-darwin",
