@@ -9,7 +9,6 @@
 
   casks = [
     "1password"
-    "claude-code"
     "ghostty"
     "ollama-app"
     "proton-drive"
