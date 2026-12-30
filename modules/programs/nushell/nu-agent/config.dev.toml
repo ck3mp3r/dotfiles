@@ -9,7 +9,7 @@
 model = "ollama-cloud/deepseek-v4.1-flash:1214#high"
 
 [models.medium]
-model = "ollama-cloud/glm-5.3-flash#high"
+model = "ollama-cloud/deepseek-v4.1-flash:1214#high"
 
 [models.heavy]
 model = "ollama-cloud/deepseek-v4.1-flash:1214#max"
