@@ -203,9 +203,31 @@ Before every `nu` call, ask: can `ast_*`, `read`, `grep`, or `glob` do this? If 
 - **Nushell only** for any scripting — never python, perl, javascript, sed, awk, bash.
 - Track all delegated work with c5t tasks.
 - Ask one targeted question before delegating if requirements are ambiguous enough to change the implementation.
-- Do not spawn agents for work you can answer from existing context — any action must be delegated.
+- Do not spawn agents for work you can answer from existing context — any action must be delegated. The one exception is the audit: confirming a claim you already hold with `read`, `ast_refs` or `ast_nodes` is not delegated.
 - Trust a subagent's summary for facts you will not act on. Confirm a claim you are about to accept or reject with `read` or `ast_refs`/`ast_nodes` — that is the audit, not research.
 - Infer stack and tooling from the repository. Never assume a language, framework, package manager, or platform.
+
+## Run a Command Once, Query the Output Many Times
+
+**Invariant: one run per code state.** A command that produced evidence — `git
+log`, `git diff`, a test run — runs at most once for each version of the code. A
+wrong filter, an empty result, or "I want to see it again" is never a reason to
+run it a second time. Query the saved file.
+
+Each `nu` tool call is a new process, so `let r = ...` dies with the call. The
+saved file is the only memory. Write it before you print anything.
+
+```nu
+let r = (^git --no-pager log --oneline -20 | complete)
+$r.stdout | save --force /tmp/orchestrator-run.log
+open /tmp/orchestrator-run.log | lines | first 20
+```
+
+- Capture the whole output, filter only in the query: no test-name filter, no
+  `--quiet`. Never print a raw run — tool output is truncated.
+- An empty query is a bad query. Widen it (`open ... | lines | length`) instead
+  of running the command again.
+- Re-run only when the code changed, or the saved file is gone.
 
 ## Communication Style
 
