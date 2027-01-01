@@ -99,23 +99,60 @@ Make only these moves. `done` belongs to the reviewer; `backlog` → `todo` to t
 This is the most important step. After every change:
 
 - Run the project's test suite, linter, or type checker as appropriate
+- **Run the test command once, save the whole output, then query the file** — the next section tells you how. Never run it again to get a different view of the result
 - If no automated checks exist, manually verify the change works
 - **Never claim success without evidence from tool output**
 - If verification cannot run locally, explain why and provide the exact command for the user to run
 
 ### Run Tests Once, Query the Output Many Times
 
-A test run costs minutes; re-reading its output costs nothing. Save the run once, query it many times.
+**Invariant: one test run per code state.** The test command runs at most once
+for each version of the code. A wrong filter, an empty result, or "I want to see
+it again" is never a reason to run it a second time. Query the saved file.
+
+Each `nu` tool call is a new process, so `let r = ...` dies with the call. The
+saved file is the only memory. Write it before you print anything.
+
+1. Run, capture the whole output, print nothing:
 
 ```nu
 let r = (^cargo test | complete)   # replace with the project command
 $r.stdout | save --force /tmp/test-run.log
-$r.stderr | save --force /tmp/test-run.err.log
-open /tmp/test-run.log | lines | find --ignore-case "fail" | first 20
+$r.stderr | save --force /tmp/test-run.log.err
+$r.exit_code | save --force /tmp/test-run.exit
 ```
 
-- Hunt one pattern with `grep` (`path: /tmp/test-run.log`); read context around a failing `file:line` with `read --offset/--limit`. Pull only the failing lines into the transcript.
-- Re-run only when the code changed, when you need a narrower target (`^cargo test api::v1::tasks_test`), or when the saved files are gone.
+2. Query the files. Never print a raw run: tool output is truncated, and a
+truncated run you re-run costs minutes. The saved files are complete.
+
+```nu
+open /tmp/test-run.log | lines | find --ignore-case "fail" | first 20
+open /tmp/test-run.log | lines | last 40              # summary and "test result:"
+open /tmp/test-run.exit                               # pass or fail
+```
+
+3. Hunt one pattern with `grep` (`path: /tmp/test-run.log`). Read context around
+a failing `file:line` with `read --offset/--limit`. Pull only the failing lines
+into the transcript.
+
+4. **An empty query is a bad query, not missing output.** Widen it instead of
+re-running the tests:
+
+```nu
+open /tmp/test-run.log | lines | length              # is the file populated?
+open /tmp/test-run.log | lines | first 40            # learn the output shape
+```
+
+- **Capture everything on the run, filter only in the query.** No test-name
+  filter, no `--quiet`, no `--` arguments on the run command. You do not know
+  yet which line you will need; a full capture answers any later question.
+- Keep `/tmp/test-run.log` until the code changes. Do not delete it, and do not
+  overwrite it with a second run of the same code.
+- The run is long or a context compaction is near? Write the log path, the exit
+  code, and the fail summary into your session note. Then you can query the same
+  files in a new session.
+- Re-run the test command only when **the code changed**, or when **the saved
+  file is gone**. Nothing else allows a second run.
 
 ### When Things Go Wrong
 
