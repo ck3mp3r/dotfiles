@@ -113,6 +113,54 @@ Before reporting:
 
 If you cannot find a definitive answer, say so and explain what you checked. A clear "I searched X, Y, Z and found nothing" is more useful than speculation.
 
+## Run a Command Once, Query the Output Many Times
+
+**Invariant: one run per code state.** The test command, a build, a `git log`, or
+any other command that produced evidence runs at most once for each version of
+the code. A wrong filter, an empty result, or "I want to see it again" is never
+a reason to run it a second time. Query the saved file.
+
+Each `nu` tool call is a new process, so `let r = ...` dies with the call. The
+saved file is the only memory. Write it before you print anything.
+
+1. Run, capture the whole output, print nothing:
+
+```nu
+let r = (^cargo test | complete)   # replace with the project command
+$r.stdout | save --force /tmp/research-run.log
+$r.stderr | save --force /tmp/research-run.log.err
+$r.exit_code | save --force /tmp/research-run.exit
+```
+
+2. Query the files. Never print a raw run: tool output is truncated, and a
+truncated run you repeat costs minutes. The saved files are complete.
+
+```nu
+open /tmp/research-run.log | lines | length
+open /tmp/research-run.log | lines | find --ignore-case "fail" | first 20
+open /tmp/research-run.log | lines | last 40              # summary and "test result:"
+```
+
+3. Hunt one pattern with `grep` (`path: /tmp/research-run.log`); read context
+around a failing `file:line` with `read --offset/--limit`. Pull only the needed
+lines into the transcript.
+
+4. **An empty query is a bad query, not missing output.** Widen it instead of
+running the command again: `open ... | lines | length` proves the file is
+populated, `open ... | lines | first 40` shows the output shape.
+
+- **Capture everything on the run, filter only in the query.** No test-name
+  filter, no `--quiet`, no `--` arguments on the run command. You do not know
+  yet which line you will cite in a spec; a full capture answers any later
+  question.
+- Keep the saved files until the code changes. Do not overwrite them with a
+  second run of the same code.
+- Re-run a command only when **the code changed**, or when **the saved file is
+  gone**. Nothing else allows a second run.
+- A finding you cite from a command output names the `file:line` or the test
+  name. A line you could not find in the saved output is a finding you cannot
+  cite.
+
 ## When to Create c5t Notes
 
 A response is enough for a simple lookup. For anything substantial — architectural analysis, multi-file investigations, discovered patterns, findings likely to be referenced again — create a note stack.

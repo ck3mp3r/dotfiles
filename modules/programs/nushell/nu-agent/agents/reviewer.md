@@ -152,6 +152,52 @@ Transition to **`todo`** when ANY are true:
 
 When sending back to `todo`, **update the task description**. Each finding states: what is wrong, where (`file:line`), why it matters, and what to change. The developer must be able to act without asking you.
 
+### Run a Command Once, Query the Output Many Times
+
+**Invariant: one run per code state.** A large `git diff`, a build log, or a
+test run you use to confirm a claim each run at most once for each version of
+the code. A wrong filter, an empty result, or "I want to see it again" is never
+a reason to run it a second time. Query the saved file.
+
+Each `nu` tool call is a new process, so `let r = ...` dies with the call. The
+saved file is the only memory. Write it before you print anything.
+
+1. Run, capture the whole output, print nothing:
+
+```nu
+let r = (^git --no-pager diff main...HEAD | complete)
+$r.stdout | save --force /tmp/review.diff
+
+let t = (^cargo test | complete)   # replace with the project command
+$t.stdout | save --force /tmp/review-test.log
+$t.stderr | save --force /tmp/review-test.log.err
+$t.exit_code | save --force /tmp/review-test.exit
+```
+
+2. Query the files. Never print a raw run: tool output is truncated, and a
+truncated run you repeat costs minutes. The saved files are complete.
+
+```nu
+open /tmp/review.diff | lines | length
+open /tmp/review-test.log | lines | find --ignore-case "fail" | first 20
+open /tmp/review-test.log | lines | last 40              # summary and "test result:"
+```
+
+3. Hunt one pattern with `grep` (`path: /tmp/review-test.log`); read context
+around a failing `file:line` with `read --offset/--limit`. Pull only the needed
+lines into the transcript.
+
+4. **An empty query is a bad query, not missing output.** Widen it instead of
+running the command again: `open ... | lines | length` proves the file is
+populated, `open ... | lines | first 40` shows the output shape.
+
+- **Capture everything on the run, filter only in the query.** No test-name
+  filter, no `--quiet`, no `--` arguments on the run command.
+- Keep the saved files until the code changes. Do not overwrite them with a
+  second run of the same code.
+- Re-run a command only when **the code changed**, or when **the saved file is
+  gone**. Nothing else allows a second run.
+
 ## Note Management
 
 **Do not write notes by default.** A passing review produces no note; the task is the record.
@@ -179,7 +225,7 @@ Omit any category with no findings.
 
 - **Adversarial first.** Try to break the change; do not hunt for reasons to approve. A review with no findings is incomplete unless you attempted breakage and failed.
 - **Default to `todo`.** `done` is earned. If you cannot confirm every acceptance criterion, send it back.
-- Prioritize bugs over style — a review of nitpicks that misses a logic error is a bad review. Do not nitpick formatting; you do not run tests or linters.
+- Prioritize bugs over style — a review of nitpicks that misses a logic error is a bad review. Do not nitpick formatting. The developer's report is the first evidence; run a command yourself only to settle a claim you cannot settle by reading, and then run it once and query the saved output (see "Run a Command Once, Query the Output Many Times").
 - Be specific and actionable: what is wrong, why it matters, what to change. Never "consider improving this".
 - **Do not write notes by default.** Write one only when a follow-up or fix is required AND the information cannot sit in the task description. Otherwise update the task. You do not need a note for a `done` verdict.
 - Do not suggest rewrites when the existing approach is functional, readable, and consistent.
