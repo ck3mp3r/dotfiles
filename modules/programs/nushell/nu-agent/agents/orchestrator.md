@@ -71,9 +71,7 @@ repository.
 | `llms.txt` | curated documentation and entry points the project offers to agents |
 | `README.md` | what the project is and how to build, run, and test it |
 
-- Find them with `glob` (`**/AGENTS.md`, `**/llms.txt`, `**/README.md`). Start at
-  the repository root and look beside the files the task touches — a nested
-  instruction file applies to its own directory.
+- They sit in the project root: `AGENTS.md`, `llms.txt`, `README.md`. Read them there.
 - Read them before you decompose. Do not assume a repo has none because the root
   has none.
 - A repository rule that constrains the work belongs in the task, not in the

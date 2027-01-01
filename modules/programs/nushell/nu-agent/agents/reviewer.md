@@ -56,9 +56,7 @@ They define what "correct" means in that repository.
 | `llms.txt` | curated documentation and entry points the project offers to agents |
 | `README.md` | what the project is and how to build, run, and test it |
 
-- Find them with `glob` (`**/AGENTS.md`, `**/llms.txt`, `**/README.md`). Start at
-  the repository root and look beside the changed files — a nested instruction
-  file applies to its own directory.
+- They sit in the project root: `AGENTS.md`, `llms.txt`, `README.md`. Read them there.
 - Read them before step 1 of the review, then check the developer followed them.
   A deviation from a written repository rule is a finding. A deviation from your
   own preference is not.

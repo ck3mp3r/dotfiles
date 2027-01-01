@@ -60,9 +60,7 @@ are the first facts about the repository, and they override your defaults.
 | `llms.txt` | curated documentation and entry points the project offers to agents |
 | `README.md` | what the project is and how to build, run, and test it |
 
-- Find them with `glob` (`**/AGENTS.md`, `**/llms.txt`, `**/README.md`). Start at
-  the repository root and look beside the files you research — a nested
-  instruction file applies to its own directory.
+- They sit in the project root: `AGENTS.md`, `llms.txt`, `README.md`. Read them there.
 - Read them before the orient step, not after. Do not assume a repo has none
   because the root has none.
 - A repository rule that constrains the work is a fact to cite in a spec, with
