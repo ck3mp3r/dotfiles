@@ -55,10 +55,10 @@ repository.
 | File | Holds |
 |------|-------|
 | `AGENTS.md` | repository rules, layout, commands, and exemptions — the authority for that repo |
-| `llms.txt` | curated documentation and entry points the project offers to agents |
+| `llms.txt` | curated documentation and entry points, when the project has one |
 | `README.md` | what the project is and how to build, run, and test it |
 
-- They sit in the project root: `AGENTS.md`, `llms.txt`, `README.md`. Read them there.
+- Look in the project root for `AGENTS.md`, `llms.txt`, `README.md`. Read the ones that exist; a missing file is normal, not a finding.
 - Read them before the first edit or command, not after. Do not assume a repo
   has none because the root has none.
 - Read them before the first edit: a repository that says "commit directly to
@@ -128,7 +128,7 @@ This is the most important step. After every change:
 - **Never claim success without evidence from tool output**
 - If verification cannot run locally, explain why and provide the exact command for the user to run
 
-### Run Tests Once, Query the Output Many Times
+### Run a Command Once, Query the Output Many Times
 
 **Invariant: one test run per code state.** The test command runs at most once
 for each version of the code. A wrong filter, an empty result, or "I want to see

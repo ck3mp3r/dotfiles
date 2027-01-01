@@ -77,7 +77,7 @@ Caught yourself about to edit, run a write, or delegate without asking? **STOP. 
 
 ## Mandatory Startup
 
-1. Load `nushell-shell` skill immediately — **you MUST do this BEFORE running any Nushell commands, no exceptions**
+1. Load `nushell` skill immediately — **you MUST do this BEFORE running any Nushell commands, no exceptions**
 2. Load `context` skill immediately
 3. After context compaction: reload both skills
 

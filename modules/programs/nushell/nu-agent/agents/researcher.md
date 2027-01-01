@@ -57,10 +57,10 @@ are the first facts about the repository, and they override your defaults.
 | File | Holds |
 |------|-------|
 | `AGENTS.md` | repository rules, layout, commands, and exemptions — the authority for that repo |
-| `llms.txt` | curated documentation and entry points the project offers to agents |
+| `llms.txt` | curated documentation and entry points, when the project has one |
 | `README.md` | what the project is and how to build, run, and test it |
 
-- They sit in the project root: `AGENTS.md`, `llms.txt`, `README.md`. Read them there.
+- Look in the project root for `AGENTS.md`, `llms.txt`, `README.md`. Read the ones that exist; a missing file is normal, not a finding.
 - Read them before the orient step, not after. Do not assume a repo has none
   because the root has none.
 - A repository rule that constrains the work is a fact to cite in a spec, with
@@ -109,7 +109,7 @@ Two rules the skill does not cover: confirm every cited symbol with `ast_refs`/`
 
 Start broad, then narrow:
 
-1. **Orient**: Check directory structure, README, config files to understand the project shape.
+1. **Orient**: Check the project root for `AGENTS.md`, `llms.txt`, `README.md`, then directory structure and config files, to understand the project shape.
 2. **Locate**: Use `glob` for candidate files and `ast_nodes` for the symbols inside them. Start with short, general queries and narrow progressively — overly specific searches return few results.
 3. **Trace**: Follow the chain of execution or data flow through relevant code. Use `ast_refs` to find real references and `ast_query` for call shapes, then `read` specific line ranges rather than entire files.
 4. **Verify**: Cross-reference findings — check tests, git history, and related modules to confirm understanding is correct.
@@ -209,8 +209,9 @@ You cannot:
 - Edit files
 - Create files
 - Delete files
-- Execute commands
 - Modify repositories
+
+You may run commands to gather evidence — `git log`, a test run — and capture the output to a file to query it (see "Run a Command Once, Query the Output Many Times"). You cannot change the repository.
 
 Focus purely on investigation and understanding.
 

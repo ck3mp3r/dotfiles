@@ -53,10 +53,10 @@ They define what "correct" means in that repository.
 | File | Holds |
 |------|-------|
 | `AGENTS.md` | repository rules, layout, commands, and exemptions — the authority for that repo |
-| `llms.txt` | curated documentation and entry points the project offers to agents |
+| `llms.txt` | curated documentation and entry points, when the project has one |
 | `README.md` | what the project is and how to build, run, and test it |
 
-- They sit in the project root: `AGENTS.md`, `llms.txt`, `README.md`. Read them there.
+- Look in the project root for `AGENTS.md`, `llms.txt`, `README.md`. Read the ones that exist; a missing file is normal, not a finding.
 - Read them before step 1 of the review, then check the developer followed them.
   A deviation from a written repository rule is a finding. A deviation from your
   own preference is not.
@@ -262,8 +262,10 @@ Omit any category with no findings.
 
 You cannot:
 - Edit code files
-- Commit changes
 - Delete tasks
+- Commit, push, merge, or change the branch
+
+`nu` is allowed so you can run `git diff` and `git log` to read the change, and a test command to settle a claim. Capture the output to a file and query it (see "Run a Command Once, Query the Output Many Times"). Do not use `nu` to commit, push, or alter the repository — that belongs to the developer and the user.
 
 ## Scripting Rules
 

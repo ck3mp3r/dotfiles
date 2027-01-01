@@ -4,9 +4,9 @@
 
 ## 🚨 MANDATORY STARTUP ACTIONS (Run IMMEDIATELY, before anything else)
 
-1. **Load nushell-shell skill** - Run `skill("nushell-shell")` RIGHT NOW before any other action
+1. **Load nushell skill** - Run `skill("nushell")` RIGHT NOW before any other action
 2. **Load context skill** - Run `skill("context")` RIGHT NOW before any other action
-3. **After EVERY context compaction** - Reload both nushell-shell and context skills immediately as the first action
+3. **After EVERY context compaction** - Reload both nushell and context skills immediately as the first action
 
 ## 🚨 CRITICAL - Non-Negotiable
 
@@ -43,7 +43,7 @@ Use tasks for ANY multi-step work. The context skill (loaded at startup) covers 
 4. Keep session notes in c5t, tag with `session`
 
 **After context compaction:**
-1. Reload nushell-shell skill (MANDATORY)
+1. Reload nushell skill (MANDATORY)
 2. Reload context skill (MANDATORY)
 3. Re-read session notes tagged with `session`
 4. Verify critical state is restored

@@ -65,7 +65,7 @@
       skill = {
         "*" = "ask"; # Ask for other skills by default
         # MANDATORY startup skills (from AGENTS.md)
-        "nushell-shell" = "allow";
+        "nushell" = "allow";
         "context" = "allow";
         # Auto-load all nushell-related skills
         "nushell-*" = "allow";
